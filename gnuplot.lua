@@ -176,14 +176,11 @@ function GNUPlot:__call(args)
 			if plot.palette then
 				plotcmd = plotcmd .. ' palette'
 			end
-			if plot.splot then
-				splotcmds:insert(plotcmd)
-			else
-				plotcmds:insert(plotcmd)
-			end
+			local targetcmds = plot.splot and splotcmds or plotcmds
+			targetcmds:insert(plotcmd)
 			-- add the rest last
 			for k=j,#plot do
-				plotcmds:insert(plot[j])
+				targetcmds:insert(plot[k])
 			end
 		end
 	end
